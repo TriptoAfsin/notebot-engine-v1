@@ -1,15 +1,15 @@
 [
   {
-    "id": 305,
-    "submitted_at": "11/27/2026 12:42:14",
-    "name": "Tahsin",
-    "batch": "52",
+    "id": 306,
+    "submitted_at": "11/28/2026 18:25:46",
+    "name": "Md. Hasnabul Mahdin Tahin",
+    "batch": "49",
     "department": "TEM",
-    "level": "1",
-    "subject_name": "Chemistry",
-    "topic_name": "Chemical Kinetics",
+    "level": "3",
+    "subject_name": "AM-II",
+    "topic_name": "Part (A)",
     "kind": "note",
-    "content_type": "Video",
-    "public_url": "https://youtube.com/playlist?list=PLX4pPr330Eos&si=dgLel4wmVk1ShEr5"
+    "content_type": "Notes / Sheets/ Slides/ Books",
+    "public_url": "https://drive.google.com/file/d/1L7FpwyC_Y9RCjM_GN4umAz89azF98uly/view?usp=sharing"
   }
 ]
