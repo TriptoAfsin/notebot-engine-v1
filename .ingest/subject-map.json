@@ -838,8 +838,7 @@
           "ym1MixBlend",
           "ym1RingFrame",
           "ym1SpeedFrame",
-          "ym1Winding",
-          "ym1YarnCond"
+          "ym1Winding"
         ],
         "aliases": [
           "ym1"
