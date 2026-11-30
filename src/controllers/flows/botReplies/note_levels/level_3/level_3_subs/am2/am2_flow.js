@@ -51,6 +51,12 @@ let am2Flow = [
         ]
     ),
     grroupedButtonBlockGen(
+        "📌 Full Hand Notes(2026) - ",
+        [
+            webBtnBlockGen("Part-A(Tahin)", "https://drive.google.com/file/d/1L7FpwyC_Y9RCjM_GN4umAz89azF98uly/view?usp=sharing"),
+        ]
+    ),
+    grroupedButtonBlockGen(
         "🔰 Select Topics for AM-II -",
         [
             payloadBtnGen("Books", "am2_books_flow"),
