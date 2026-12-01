@@ -15,6 +15,7 @@ let chem1Kinetics = [
     textBlockGen(`🔷 Hand Note(Midul Hasan, WPE-51, 2026) - \n\nhttps://drive.google.com/file/d/1PsCtSH4iJhkEhv3bxnDaR2i9NCvVBpdI/view?usp=sharing`),
     textBlockGen(`🔷 Hand Note(Midul Hasan, WPE-51, 2026) - \n\nhttps://drive.google.com/file/d/1KIdug1-UsQRo6QPQsvRJ2bhmm5ttT78x/view?usp=sharing`),
     textBlockGen(`📺 Video Lecture(Minhaz, IPE-52, 2026) - \n\nhttps://youtube.com/playlist?list=PLVQoPbEHVpIE&si=bcaDUmBsIPLeeTG0`),
+    textBlockGen(`📺 Video Lecture(Tahsin, TEM-52, 2026) - \n\nhttps://youtube.com/playlist?list=PLX4pPr330Eos&si=dgLel4wmVk1ShEr5`),
 ]
 
 
