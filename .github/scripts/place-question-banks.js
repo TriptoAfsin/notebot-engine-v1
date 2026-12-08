@@ -15,10 +15,18 @@
 // Safe to re-run: a submission is only marked done once its URL is present in question_banks, and a
 // URL already there is never inserted twice.
 //
+// Since Dec 2026 a QB is also COPIED into the level's QB Drive folder (qb-drive-copy.js) before it
+// is marked done - that folder is what the v1 bot, v1 web app, website and Android app link to, so
+// a QB that only reached question_banks was still invisible to students. The v2 row then points at
+// NoteBot's copy (the contributor's original is kept in metadata.sourceUrl). A second pass backfills
+// the copy for QBs placed before this existed.
+//
 // Env: DATABASE_URL (required); REDIS_URL (optional — busts qbs:<levelId> so the change shows
-// immediately instead of waiting out the ~1h TTL).
+// immediately instead of waiting out the ~1h TTL); NOTEBOT_DRIVE_PROXY_URL + NOTEBOT_DRIVE_PROXY_KEY
+// (required to place Drive-hosted QBs; without them those stay pending rather than go out uncopied).
 // Flags: --dry (report only, write nothing), --limit N
 const { Client } = require("pg");
+const qbDrive = require("./qb-drive-copy");
 
 const DRY = process.argv.includes("--dry");
 const LIMIT = (() => {
@@ -108,18 +116,19 @@ const slugify = (s, max = 50) =>
   // Drive links, so rows tagged 'manual-qb' (Dropbox uploads) have a perfectly usable original_url
   // and would otherwise sit here forever.
   const { rows: subs } = await c.query(
-    `SELECT id, level, subject_name, topic_name, name, batch, department,
+    `SELECT id, level, subject_name, topic_name, name, batch, department, submitted_at,
             COALESCE(NULLIF(public_url,''), original_url) AS url
        FROM submissions
       WHERE kind = 'question' AND status = 'pending'
       ORDER BY id` + (LIMIT ? ` LIMIT ${Number(LIMIT)}` : "")
   );
   console.log(`${subs.length} pending question submission(s)`);
-  if (subs.length === 0) { await c.end(); return; }
+  if (!qbDrive.configured()) console.log("! NOTEBOT_DRIVE_PROXY_URL/KEY not set - Drive QBs stay pending (no copy possible)");
 
-  // Everything already in question_banks, so a re-run cannot duplicate.
-  const { rows: existing } = await c.query("SELECT level_id, subject_slug, url FROM question_banks");
-  const placed = new Set(existing.map((r) => fileKey(r.url)).filter(Boolean));
+  // Everything already in question_banks, so a re-run cannot duplicate. A copied row's url is
+  // NoteBot's copy, so the contributor's original (metadata.sourceUrl) counts as placed too.
+  const { rows: existing } = await c.query("SELECT level_id, subject_slug, url, metadata->>'sourceUrl' AS source_url FROM question_banks");
+  const placed = new Set(existing.flatMap((r) => [fileKey(r.url), fileKey(r.source_url)]).filter(Boolean));
   const takenSlug = new Set(existing.map((r) => `${r.level_id}:${r.subject_slug.toLowerCase()}`));
   // Titles already on the shelf for a level, so a new one that would read identically gets qualified.
   const { rows: existingTitles } = await c.query("SELECT level_id, title FROM question_banks");
@@ -136,8 +145,14 @@ const slugify = (s, max = 50) =>
     nextSort.set(l.id, Number(rows[0].n));
   }
 
-  let inserted = 0, alreadyThere = 0, skipped = 0;
+  let inserted = 0, alreadyThere = 0, skipped = 0, copiedFiles = 0, backfilled = 0;
   const problems = [];
+  const touchedLevels = new Set();
+  /** Folder/file name in Drive: the student-facing label plus who shared it. */
+  const driveTitle = (label, s) => {
+    const who = [clean(s.name), [clean(s.department), clean(s.batch)].filter(Boolean).join("-")].filter(Boolean).join(", ");
+    return who ? `${label} (${who})` : label;
+  };
 
   for (const s of subs) {
     const levelId = levelBySlug.get(String(s.level).trim());
@@ -213,33 +228,96 @@ const slugify = (s, max = 50) =>
       department: clean(s.department) || null,
     };
 
+    // Drive-hosted QBs must land in the level's QB folder first; that folder is what students open.
+    let servedUrl = url;
+    if (qbDrive.driveSource(url)) {
+      if (!qbDrive.configured()) { problems.push(`${s.id}: Drive QB left pending - copy proxy not configured`); skipped++; continue; }
+      if (!DRY) {
+        try {
+          const copy = await qbDrive.copyQuestionBank({ url, level: s.level, year: qbDrive.submissionYear(s.submitted_at), title: driveTitle(label, s) });
+          servedUrl = copy.url;
+          copiedFiles += copy.files;
+          Object.assign(metadata, { sourceUrl: url, driveCopyId: copy.id, driveCopyName: copy.name });
+        } catch (e) {
+          problems.push(`${s.id}: Drive copy failed (${e.message}) - left pending`);
+          skipped++;
+          continue;
+        }
+      }
+    } else {
+      problems.push(`${s.id}: not on Drive - placed in v2 only, upload it to the L${s.level} QB folder by hand`);
+    }
+
     console.log(`  L${s.level} ${slug.padEnd(30)} "${label.slice(0, 44)}"`);
 
     if (!DRY) {
       await c.query(
         `INSERT INTO question_banks (level_id, subject_slug, title, url, sort_order, metadata)
          VALUES ($1,$2,$3,$4,$5,$6)`,
-        [levelId, slug.slice(0, 50), label.slice(0, 500), url.slice(0, 1000), sort, metadata]
+        [levelId, slug.slice(0, 50), label.slice(0, 500), servedUrl.slice(0, 1000), sort, metadata]
       );
       // Only now is the submission genuinely served, so only now is it done.
       await c.query("UPDATE submissions SET status='done', published_at=now() WHERE id=$1", [s.id]);
     }
     takenSlug.add(`${levelId}:${slug}`);
     if (key) placed.add(key);
+    touchedLevels.add(levelId);
     inserted++;
+  }
+
+  // BACKFILL: QBs this script placed before the Drive copy existed are in question_banks but not in
+  // any folder students open. Copy each one now and point its v2 row at the copy. A failure leaves
+  // the row untouched, so the next run retries it.
+  if (qbDrive.configured()) {
+    const { rows: stale } = await c.query(
+      `SELECT q.id, q.level_id, q.title, q.url, q.metadata, s.level, s.name, s.department, s.batch, s.submitted_at
+         FROM question_banks q
+         JOIN submissions s ON s.id = (q.metadata->>'submissionId')::int
+        WHERE q.metadata->>'source' = 'question-ingest'
+          AND q.metadata->>'driveCopyId' IS NULL
+          AND COALESCE(q.metadata->>'driveCopy','') NOT IN ('not-drive','unreachable')
+        ORDER BY q.id`
+    );
+    if (stale.length) console.log(`\n${stale.length} placed QB(s) not yet copied to a level folder`);
+    for (const r of stale) {
+      if (!qbDrive.driveSource(r.url)) {
+        problems.push(`qb ${r.id} (submission ${r.metadata.submissionId}): not on Drive - upload it to the L${r.level} QB folder by hand`);
+        if (!DRY) await c.query(`UPDATE question_banks SET metadata = metadata || '{"driveCopy":"not-drive"}'::jsonb WHERE id=$1`, [r.id]);
+        continue;
+      }
+      if (DRY) { console.log(`  would copy qb ${r.id} "${r.title}"`); continue; }
+      try {
+        const copy = await qbDrive.copyQuestionBank({ url: r.url, level: r.level, year: qbDrive.submissionYear(r.submitted_at), title: driveTitle(r.title, r) });
+        await c.query(
+          `UPDATE question_banks SET url=$2, metadata = metadata || $3::jsonb, updated_at = now() WHERE id=$1`,
+          [r.id, copy.url, JSON.stringify({ sourceUrl: r.url, driveCopyId: copy.id, driveCopyName: copy.name })]
+        );
+        console.log(`  copied qb ${r.id} -> L${r.level}/${copy.name} (${copy.files} file(s))`);
+        copiedFiles += copy.files;
+        touchedLevels.add(r.level_id);
+        backfilled++;
+      } catch (e) {
+        // A 404 means the contributor deleted or never shared the file: retrying daily cannot fix it.
+        const gone = /-> 404/.test(e.message);
+        if (gone) await c.query(`UPDATE question_banks SET metadata = metadata || '{"driveCopy":"unreachable"}'::jsonb WHERE id=$1`, [r.id]);
+        problems.push(`qb ${r.id} (submission ${r.metadata.submissionId}): Drive copy failed (${e.message})${gone ? " - tagged unreachable, ask the contributor to re-share" : ""}`);
+      }
+    }
   }
 
   console.log(`\ninserted        : ${inserted}`);
   console.log(`already present : ${alreadyThere} (marked done)`);
   console.log(`skipped         : ${skipped}`);
+  console.log(`backfilled      : ${backfilled} (older QBs copied to their level folder)`);
+  console.log(`files copied    : ${copiedFiles}`);
   for (const p of problems) console.log(`   ! ${p}`);
 
   // Bust the level QB caches so the engine serves the new rows now, not in an hour.
-  if (!DRY && inserted > 0 && process.env.REDIS_URL) {
+  if (!DRY && touchedLevels.size > 0 && process.env.REDIS_URL) {
     try {
       const Redis = require("ioredis");
       const r = new Redis(process.env.REDIS_URL);
-      for (const id of nextSort.keys()) await r.del(`notebot:qbs:${id}`);
+      for (const id of touchedLevels) await r.del(`notebot:qbs:${id}`);
       await r.del("notebot:levels");
       await r.quit();
       console.log("v2 QB caches busted");

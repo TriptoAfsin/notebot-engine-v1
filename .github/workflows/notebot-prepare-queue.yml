@@ -41,11 +41,16 @@ jobs:
       # folders, so there is no per-file placement for the agent to make. They go straight into v2's
       # question_banks table instead. Before this ran, not one question submission had ever left
       # status='pending' and 19 had piled up since May 2026.
-      - name: Place question banks into v2
+      # Each QB is also copied into its level's QB Drive folder (Level N/<year>/) - the folder the
+      # bot, web app, website and Android app link to - through the n8n `notebot-drive-proxy`
+      # webhook, and only then marked done. Without the proxy secrets Drive QBs stay pending.
+      - name: Place question banks (level Drive folder + v2)
         run: node .github/scripts/place-question-banks.js
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           REDIS_URL: ${{ secrets.REDIS_URL }}
+          NOTEBOT_DRIVE_PROXY_URL: ${{ secrets.NOTEBOT_DRIVE_PROXY_URL }}
+          NOTEBOT_DRIVE_PROXY_KEY: ${{ secrets.NOTEBOT_DRIVE_PROXY_KEY }}
       - name: Commit refreshed queue
         run: |
           git config user.name "notebot-ci"
