@@ -748,6 +748,12 @@ let pdDDesTension = require('./academic/notes/level3/subs/pd/topics/appPdDesTens
 let pdDLoadStress = require('./academic/notes/level3/subs/pd/topics/appPdLoadStress')
 
 
+//om
+let omAppFlow = require('./academic/notes/level3/subs/om/om')
+let omCh1 = require('./academic/notes/level3/subs/om/topics/appOmCh1')
+let omCh2 = require('./academic/notes/level3/subs/om/topics/appOmCh2')
+let omCh3 = require('./academic/notes/level3/subs/om/topics/appOmCh3')
+
 //tqm
 let tqmAppFlow = require('./academic/notes/level3/subs/tqm/tqm')
 let tqmTotalQM = require('./academic/notes/level3/subs/tqm/topics/appTqmTotalQM')
@@ -4411,6 +4417,35 @@ let pdLoadStressFlow = (req, res) => {
 
 
 //tqm
+let omFlow = (req, res) => {
+
+    //analytics
+    try{
+        handleAnalytics("om");
+        handleApiCallAnalytics();
+    }catch(err){
+        console.log(`🔴 Error while handling analytics(pre)`)
+    }
+
+    console.log(`🟠 App Platform : ${req.originalUrl} || IP: ${req.ip}`)
+    return res.send(omAppFlow);
+};
+
+let omCh1Flow = (req, res) => {
+    console.log(`🟠 App Platform : ${req.originalUrl} || IP: ${req.ip}`)
+    return res.send(omCh1);
+};
+
+let omCh2Flow = (req, res) => {
+    console.log(`🟠 App Platform : ${req.originalUrl} || IP: ${req.ip}`)
+    return res.send(omCh2);
+};
+
+let omCh3Flow = (req, res) => {
+    console.log(`🟠 App Platform : ${req.originalUrl} || IP: ${req.ip}`)
+    return res.send(omCh3);
+};
+
 let tqmFlow = (req, res) => {
 
     //analytics
@@ -6893,6 +6928,10 @@ module.exports = {
     pdLoadStressFlow: pdLoadStressFlow,
 
 
+    omFlow: omFlow,
+    omCh1Flow: omCh1Flow,
+    omCh2Flow: omCh2Flow,
+    omCh3Flow: omCh3Flow,
     tqmFlow: tqmFlow,
     tqmTotalQMFlow: tqmTotalQMFlow,
     tqmQualityReliabilityFlow: tqmQualityReliabilityFlow,

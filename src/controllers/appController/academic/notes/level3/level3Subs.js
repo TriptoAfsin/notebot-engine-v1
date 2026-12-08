@@ -76,6 +76,10 @@ let level3Subs = [
         route: "app/notes/3/tqm"
     },
     {
+        subName: "OM",
+        route: "app/notes/3/om"
+    },
+    {
         subName: "YM-II",
         route: "app/notes/3/ym2"
     },
