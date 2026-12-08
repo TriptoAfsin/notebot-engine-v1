@@ -1,11 +1,1 @@
-[
-  {
-    "id": 333,
-    "name": "Kamrul Islam",
-    "subject_name": "Chemistry-I",
-    "topic_name": "Periodicity of the elements",
-    "kind": "note",
-    "public_url": "https://drive.google.com/file/d/1h_3gkfG9qfRuhIxxBgogZV21Csg9_82Y/view?usp=sharing",
-    "reason": "Superseded by #335 (same submitter, same topic). Maintainer confirmed #335 is the complete version (more pages), so #335 was added to chem1Perio.js instead. Skip this one."
-  }
-]
+[]
