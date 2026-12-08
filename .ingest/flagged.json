@@ -1,11 +1,11 @@
 [
   {
-    "id": 335,
+    "id": 333,
     "name": "Kamrul Islam",
     "subject_name": "Chemistry-I",
-    "topic_name": "Periodicity of The Elements",
+    "topic_name": "Periodicity of the elements",
     "kind": "note",
-    "public_url": "https://drive.google.com/file/d/1TKPy2Hk4ZgS8gH9FW9rNJcUA5UWSEGyF/view?usp=sharing",
-    "reason": "Likely duplicate resubmission of #333 (same submitter Kamrul Islam, AE-Affliated, same subject Chemistry-I, nearly identical topic text 'Periodicity of the elements' vs 'Periodicity of The Elements', submitted one day apart) but a different Drive file-id, so not caught by URL dedup. Could be a corrected/alternate file rather than the same content. #333 was applied to chem1Perio.js; this one needs a human to open both Drive links and confirm whether it's a genuine duplicate (skip) or distinct content (add as its own Hand Note)."
+    "public_url": "https://drive.google.com/file/d/1h_3gkfG9qfRuhIxxBgogZV21Csg9_82Y/view?usp=sharing",
+    "reason": "Superseded by #335 (same submitter, same topic). Maintainer confirmed #335 is the complete version (more pages), so #335 was added to chem1Perio.js instead. Skip this one."
   }
 ]
