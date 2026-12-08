@@ -58,6 +58,7 @@ grroupedButtonBlockGen(`📌 Solves - `,
         [
             webBtnBlockGen("Shomir(2022)", "https://drive.google.com/file/d/1q6AEMdvfNEhGAvSJP5Kdd7vjev5qUkLP/view?usp=sharing"),
             webBtnBlockGen("Mamun(2023)", "https://drive.google.com/file/d/1NOdG_HakwQhHio6OTyY-Fj14b5ys0e_C/view?usp=sharing"),
+            webBtnBlockGen("Shirsho(Aff,26)", "https://drive.google.com/file/d/1QgjkNKDbtqDmMqkEGOIk5Bgt9GO00h4c/view?usp=sharing"),
         ]
     ),
     grroupedButtonBlockGen(`📌Full Hand Note(Nahid,AE-44, 2020)-`,

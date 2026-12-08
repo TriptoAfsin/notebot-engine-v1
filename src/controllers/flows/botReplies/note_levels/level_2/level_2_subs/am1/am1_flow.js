@@ -10,6 +10,7 @@ let am1Flow = [
         [
             webBtnBlockGen("Part-A(Anas,2025)", "https://drive.google.com/file/d/1LiBCk3y40OXM3m1uhgh-I1VbBWuf48VL/view?usp=sharing"),
             webBtnBlockGen("Math Notes(Arindom,AE-47, 2025)", "https://drive.google.com/file/d/1LrRkmjiR4798sQFvY6f0LNDV-8WIwBYz/view?usp=sharing"),
+            webBtnBlockGen("Owasif(PtA,26)", "https://drive.google.com/file/d/1UiLVoWYttET-Hr_5o-2k6frNA50-I9R7/view?usp=sharing"),
         ]
     ),
     grroupedButtonBlockGen(
