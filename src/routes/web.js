@@ -684,6 +684,12 @@ router.get("/app/notes/4/bele", appController.beleFlow);
     router.get("/app/notes/3/pd/pd_loadStress_flow", appController.pdLoadStressFlow);
 
 
+    //om
+    router.get("/app/notes/3/om", appController.omFlow);
+    router.get("/app/notes/3/om/om_ch1_flow", appController.omCh1Flow);
+    router.get("/app/notes/3/om/om_ch2_flow", appController.omCh2Flow);
+    router.get("/app/notes/3/om/om_ch3_flow", appController.omCh3Flow);
+
     //tqm
     router.get("/app/notes/3/tqm", appController.tqmFlow);
     router.get("/app/notes/3/tqm/tqm_totalQm_flow", appController.tqmTotalQMFlow);
