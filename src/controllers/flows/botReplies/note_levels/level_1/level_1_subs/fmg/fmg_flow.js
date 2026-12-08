@@ -8,7 +8,8 @@ let fmg_flow = [
     grroupedButtonBlockGen(
         "📌 Full Hand Notes - ",
         [
-            webBtnBlockGen("Urmi(Part-B)", "https://drive.google.com/file/d/11iNvWSUPbjklqfq_Kd0M93wn3oB-ga5I/view?usp=sharing")
+            webBtnBlockGen("Urmi(Part-B)", "https://drive.google.com/file/d/11iNvWSUPbjklqfq_Kd0M93wn3oB-ga5I/view?usp=sharing"),
+            webBtnBlockGen("Tahsin(TEM-52)", "https://drive.google.com/file/d/1keAtO7bUxCB2hWgyx3jZZh_dc8btSUnr/view?usp=sharing")
         ]
     ),
     grroupedButtonBlockGen(

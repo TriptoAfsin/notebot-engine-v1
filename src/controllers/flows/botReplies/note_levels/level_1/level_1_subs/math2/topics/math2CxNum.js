@@ -12,6 +12,7 @@ let math2CxNum = [
     textBlockGen(`🔷 Hand Note(Samet,FE-47,2023) - \n\nhttps://drive.google.com/file/d/1KXPclcGXydpOiTyAUecDcJEXGZj1yVJI/view?usp=sharing`),
     textBlockGen(`🔷 Hand Note(Hemul, 2021)-\n\nhttps://drive.google.com/file/d/1VfQwJubwL3PKYo6cw3odEzgQzM0Ia0cf/view?usp=sharing`),
     textBlockGen(`🔷 Hand Note(Maths Only, 2021)-\n\nhttps://drive.google.com/file/d/1AFUvPZvdJJwJLqUXGQP29SX2WSw98WU4/view?usp=sharing`),
+    textBlockGen(`🔷 Hand Note(Md. Owasif Hasan Nirzon, WPE-51, 2026) - \n\nhttps://drive.google.com/file/d/1X2LzqEZXB78QMH518xKIG2dlAHanKPeo/view?usp=sharing`),
 ]
 
 

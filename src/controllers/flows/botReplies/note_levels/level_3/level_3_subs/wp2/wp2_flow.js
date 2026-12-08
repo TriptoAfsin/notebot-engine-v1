@@ -21,6 +21,12 @@ let wp2Flow = [
         ]
     ),
     grroupedButtonBlockGen(
+        "📌 Full Hand Notes - ",
+        [
+            webBtnBlockGen("Mashrur(YE-49)", "https://drive.google.com/file/d/1mioFZfps2V-pajNV0TaMuWheWMOc5SJR/view?usp=sharing"),
+        ]
+    ),
+    grroupedButtonBlockGen(
         "📌 Question Analysis(2023) - ",
         [
             webBtnBlockGen("Arjan+Riaz", "https://drive.google.com/file/d/1uIQV3xem2yHPSn0JbX_XWRMqGaU6_PFW/view?usp=sharing"),

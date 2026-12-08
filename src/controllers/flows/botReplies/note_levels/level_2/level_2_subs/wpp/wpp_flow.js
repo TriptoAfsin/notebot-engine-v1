@@ -11,6 +11,9 @@ let wppFlow = [
     webBtnBlockGen("Anonna(FE)PartA", "https://drive.google.com/file/d/1Jev0cmX3TyWBzC4JtJ5EdnxS0kUrWWmD/view?usp=sharing"),
     webBtnBlockGen("Debdas(FE,26)", "https://drive.google.com/file/d/1W1qT1laWp3H3oCwmjtjhy59L7zphi_Mk/view?usp=sharing"),
   ]),
+  grroupedButtonBlockGen(`📌 Full Notes -`, [
+    webBtnBlockGen("Shirsho(Aff,26)", "https://drive.google.com/file/d/1Y3DLmDZUHhu1pm02fzx_u67o7AZA1Eqt/view?usp=sharing"),
+  ]),
   grroupedButtonBlockGen(`📌 Sizing -`, [
     webBtnBlockGen("Anonna(FE,26)", "https://drive.google.com/file/d/1ooAUSM4_7fkb0JNyn71ITCW193M1cI6l/view?usp=sharing"),
   ]),

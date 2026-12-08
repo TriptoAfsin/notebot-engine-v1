@@ -71,6 +71,7 @@ let statFlow = [
         "📌 Full Hand Notes",
         [
             webBtnBlockGen("Lingkon(2024)", "https://drive.google.com/file/d/1heOYUCpDHhEy5Z0OnAq9IQTWr1semWrH/view?usp=sharing"),
+            webBtnBlockGen("Shirsho(Aff,26)", "https://drive.google.com/file/d/1R1wCpQd6mLmzUoeztonGvyv3hpHFGOsU/view?usp=sharing"),
         ]
     ),
     grroupedButtonBlockGen(`🔰 Select Topics for Stat - `,

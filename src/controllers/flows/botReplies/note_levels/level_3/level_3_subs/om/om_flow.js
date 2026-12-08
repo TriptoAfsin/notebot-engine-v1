@@ -7,6 +7,8 @@ let cardGenerator = require("../../../../../../genrators/cardGenerator");
 let omFlow = [
     grroupedButtonBlockGen(`📌 Full Notes -`, [
         webBtnBlockGen("Rubayet(IPE)PtB", "https://drive.google.com/file/d/1OAMcnu_ju9seuwJ2BtL71qxbYjTw_bJL/view?usp=sharing"),
+        webBtnBlockGen("Tahin(PtA,26)", "https://drive.google.com/file/d/1fPCoKb2_5saYIrg9UeJShk6KcsuLHKGk/view?usp=sharing"),
+        webBtnBlockGen("Tahin(PtB,26)", "https://drive.google.com/file/d/1doukihjCANx200AVa8PwKzKarx3KS2Sh/view?usp=sharing"),
     ]),
     grroupedButtonBlockGen(
         `🔰 Select Topics for OM - `,

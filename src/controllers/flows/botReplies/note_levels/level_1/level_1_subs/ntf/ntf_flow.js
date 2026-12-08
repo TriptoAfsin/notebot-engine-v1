@@ -30,6 +30,11 @@ let ntf_flow = [
             webBtnBlockGen("Nadia(2021)", "https://drive.google.com/file/d/1FqA7R5jziHOHPiTUUyXuoWxmIg99M99j/view?usp=sharing"),
         ]
     ),
+    grroupedButtonBlockGen(`📌 Full Notes -`,
+        [
+            webBtnBlockGen("Fahim(PtB,26)", "https://drive.google.com/file/d/1GfpFTNfCwMrIyCUgbmr-3AISrE44-5Mb/view?usp=sharing"),
+        ]
+    ),
 
     grroupedButtonBlockGen(`🔰 Select Topics for NTF -`,
         [
