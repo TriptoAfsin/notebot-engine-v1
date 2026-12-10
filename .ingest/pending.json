@@ -1,41 +1,28 @@
 [
   {
-    "id": 344,
-    "submitted_at": "12/8/2026 12:07:37",
+    "id": 346,
+    "submitted_at": "12/9/2026 11:20:55",
     "name": "Md. Hasnabul Mahdin Tahin",
     "batch": "49",
     "department": "TEM",
     "level": "3",
     "subject_name": "TQM",
-    "topic_name": "Part (A)",
+    "topic_name": "Part (B)",
     "kind": "note",
     "content_type": "Notes / Sheets/ Slides/ Books",
-    "public_url": "https://drive.google.com/file/d/17Vr1thndp_zj0sFfBM2MxaTO7_Q80W1O/view?usp=sharing"
+    "public_url": "https://drive.google.com/file/d/1vwqHgrNqZqNQ6ioLHMOCCOStQPAZNKt5/view?usp=sharing"
   },
   {
-    "id": 345,
-    "submitted_at": "12/8/2026 15:29:01",
-    "name": "Shirsho Saha",
-    "batch": "Affliated",
-    "department": "WPE",
-    "level": "2",
-    "subject_name": "Yarn Manufacturing-I",
-    "topic_name": "Full hand note by Shirsho(WPE,JTEC-03)",
-    "kind": "note",
-    "content_type": "Notes / Sheets/ Slides/ Books",
-    "public_url": "https://drive.google.com/file/d/1AtPXVZKX6p-OhZW1zqSaVfXTz5gJxNmD/view?usp=sharing"
-  },
-  {
-    "id": 343,
-    "submitted_at": "12/8/2026 9:39:23",
-    "name": "Nirzon",
+    "id": 347,
+    "submitted_at": "12/9/2026 16:03:16",
+    "name": "Nur Nobi Audhay",
     "batch": "51",
-    "department": "WPE",
-    "level": "2",
-    "subject_name": "FEEE",
-    "topic_name": "PART B FULL",
+    "department": "TEM",
+    "level": "1",
+    "subject_name": "Computer Programming",
+    "topic_name": "Python",
     "kind": "note",
     "content_type": "Notes / Sheets/ Slides/ Books",
-    "public_url": "https://drive.google.com/file/d/1Cq1uPLrym9HaPVsMDv2vT6lbWNlf8aCI/view?usp=sharing"
+    "public_url": "https://drive.google.com/file/d/1SSWeYuKTBqohoQXRD-qUlFF4R-vX9z3d/view?usp=sharing"
   }
 ]
