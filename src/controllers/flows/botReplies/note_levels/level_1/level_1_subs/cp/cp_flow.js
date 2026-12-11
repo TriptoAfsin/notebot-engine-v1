@@ -56,6 +56,12 @@ let cp_flow = [
         ]
     ),
     grroupedButtonBlockGen(
+        "📌 Python Notes -",
+        [
+            webBtnBlockGen("Audhay(TEM-51,26)", "https://drive.google.com/file/d/1SSWeYuKTBqohoQXRD-qUlFF4R-vX9z3d/view?usp=sharing"),
+        ]
+    ),
+    grroupedButtonBlockGen(
         "🔰 Select Topic for CP -",
         [
             payloadBtnGen("Books", "books_cp_flow"),

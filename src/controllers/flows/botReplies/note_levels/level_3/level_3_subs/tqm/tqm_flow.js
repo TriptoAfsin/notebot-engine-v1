@@ -18,6 +18,7 @@ let tqmFlow = [
         [
             webBtnBlockGen("Akib(A)", "https://drive.google.com/file/d/1BqoB9ZfFqLy2dOmVU_864q7wz33bxt7E/view"),
             webBtnBlockGen("Tahin(TEM-49,2026)", "https://drive.google.com/file/d/17Vr1thndp_zj0sFfBM2MxaTO7_Q80W1O/view?usp=sharing"),
+            webBtnBlockGen("Tahin(B,TEM-49,26)", "https://drive.google.com/file/d/1vwqHgrNqZqNQ6ioLHMOCCOStQPAZNKt5/view?usp=sharing"),
         ]
     ),
     grroupedButtonBlockGen(
