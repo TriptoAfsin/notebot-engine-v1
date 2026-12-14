@@ -8,6 +8,7 @@ let fm1Flow = [
     bondiFlow,
     grroupedButtonBlockGen(`📌 Full Notes -`, [
         webBtnBlockGen("Fardin(AE,26)", "https://drive.google.com/drive/folders/1O0gRDJUqLb6ac0ywfbmD1irPNl98vETk"),
+        webBtnBlockGen("Tawkir(WPE,26)", "https://drive.google.com/file/d/1gXPlbxTgNwTW3e0-AXs_yzjWMPd1wNEJ/view?usp=sharing"),
     ]),
     grroupedButtonBlockGen(
         "📌 Full Hand Notes -",

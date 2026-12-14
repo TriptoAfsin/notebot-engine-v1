@@ -74,6 +74,12 @@ let fsdFlow = [
         ]
     ),
     grroupedButtonBlockGen(
+        `📌 QB Solve -`,
+        [
+            webBtnBlockGen("QB Solve(Tawkir,26)", "https://drive.google.com/file/d/1c3nhhTW99LRpFa6fYfrjprEycgBEVYvL/view?usp=sharing"),
+        ]
+    ),
+    grroupedButtonBlockGen(
         `📌 Select Topics for FSD - `,
         [
             payloadBtnGen("Books", "fsd_books_flow"),
