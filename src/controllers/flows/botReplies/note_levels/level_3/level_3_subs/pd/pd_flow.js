@@ -15,6 +15,12 @@ let pdFlow = [
         ]
     ),
     grroupedButtonBlockGen(
+        "📌 Full Hand Notes  -",
+        [
+            webBtnBlockGen("Tahin(B,TEM-49,26)", "https://drive.google.com/file/d/1xxRVOz7TDYlyIuRtpeh6oABMbtQS8czP/view?usp=sharing"),
+        ]
+    ),
+    grroupedButtonBlockGen(
         "📌 Select Topics for PD -",
         [
             payloadBtnGen("Books", "pd_books_flow"),
