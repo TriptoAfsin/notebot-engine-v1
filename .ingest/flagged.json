@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": 353,
+    "name": "Lamia",
+    "subject_name": "Ergonomic and safety Management (ESM)",
+    "topic_name": "All Lab Report",
+    "kind": "lab",
+    "public_url": "https://drive.google.com/file/d/1jg90J1cPypl12ULTvTOdxLCzQ5e7qT4_/view?usp=sharing",
+    "reason": "Submission says level 3, but ESM only exists in the tree at level 4 (lab_levels/level_4/level_4_lab_flow.js + appController/academic/labReport/level4/subs/esm/esmLabs.js). There it is wired as a single shared 'Drive Folder' webBtnBlockGen with no per-subject LabFlow.js menu and no payloadBtnGen/handlePostback route — the chatbot sends students straight to the folder, bypassing the web-app-only 'ESM Lab Report' page where esmLabs.js's own button group lives. Appending this individual report needs either a 4th button in the level-4 subject-selector group (already at the 3-button cap with MHMM/ESM/SFP) or restructuring ESM into a proper routed lab menu — both exceed a plain append edit and risk a shim. Flagging per MAPPING.md's lab wiring rule rather than guessing a structural fix."
+  },
+  {
+    "id": 354,
+    "name": "Lamia",
+    "subject_name": "Material Handling and Maintenance management",
+    "topic_name": "All lab report",
+    "kind": "lab",
+    "public_url": "https://drive.google.com/file/d/1jtLkXL0qBgobzlFvRQzvUQDFMoPgcsOe/view?usp=sharing",
+    "reason": "Submission says level 3, but MHMM only exists in the tree at level 4 (lab_levels/level_4/level_4_lab_flow.js + appController/academic/labReport/level4/subs/mhmm/mhmmLabs.js), wired the same way as ESM above: a single shared 'Drive Folder' webBtnBlockGen, no per-subject LabFlow.js menu, no payloadBtnGen/handlePostback route, and the level-4 subject-selector group is already at its 3-button cap (MHMM/ESM/SFP). Appending this individual report needs structural rewiring beyond a plain append edit. Flagging per MAPPING.md's lab wiring rule rather than guessing a structural fix."
+  }
+]
