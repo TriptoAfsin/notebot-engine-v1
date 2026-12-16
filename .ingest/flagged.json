@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": 353,
+    "name": "Lamia",
+    "subject_name": "Ergonomic and safety Management (ESM)",
+    "topic_name": "All Lab Report",
+    "kind": "lab",
+    "public_url": "https://drive.google.com/file/d/1jg90J1cPypl12ULTvTOdxLCzQ5e7qT4_/view?usp=sharing",
+    "reason": "Submitted as IPE level 3, but ESM only exists in the tree at level 4 (chatbot: a bare Drive-folder webBtnBlockGen in level_4_lab_flow.js; web app: appController/academic/labReport/level4/subs/esm/esmLabs.js, routed app/labs/4/esm). There is no level_L_lab_subs/esm/esmLabFlow.js chatbot flow file with an 'All Lab Reports' group to append to per the standard LAB pattern, and esmLabs.js's single button already just links to the whole shared Drive folder - unclear whether this individual file is already inside that folder or needs its own button, and editing only the web-app side would desync it from the chatbot's folder-link. Needs a human decision on whether to add a 2nd button to esmLabs.js (web only) or build the missing chatbot-side subject lab flow."
+  },
+  {
+    "id": 354,
+    "name": "Lamia",
+    "subject_name": "Material Handling and Maintenance management",
+    "topic_name": "All lab report",
+    "kind": "lab",
+    "public_url": "https://drive.google.com/file/d/1jtLkXL0qBgobzlFvRQzvUQDFMoPgcsOe/view?usp=sharing",
+    "reason": "Submitted as IPE level 3, but this subject (MHMM) only exists in the tree at level 4 (chatbot: a bare Drive-folder webBtnBlockGen 'MHMM' in level_4_lab_flow.js; web app: appController/academic/labReport/level4/subs/mhmm/mhmmLabs.js, routed app/labs/4/mhmm). Same structural gap as submission #353 (ESM): no chatbot-side level_4_lab_subs/mhmm/mhmmLabFlow.js with an 'All Lab Reports' group exists to append to, and the only existing button is a shared Drive-folder link whose containment of this file can't be verified from here. Needs a human decision on wiring/placement."
+  }
+]
