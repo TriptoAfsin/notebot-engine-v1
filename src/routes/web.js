@@ -578,6 +578,7 @@ let initWebRoutes = (app) => {
     router.get("/app/notes/2/ie", appController.ieFlow);
 router.get("/app/notes/2/spe", appController.speFlow);
 router.get("/app/notes/3/ietex", appController.ietexFlow);
+router.get("/app/notes/3/tpd", appController.tpdFlow);
 router.get("/app/notes/4/sociology", appController.sociologyFlow);
 router.get("/app/notes/4/bele", appController.beleFlow);
 
