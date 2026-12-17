@@ -638,6 +638,7 @@ let weavingPrepBooks = require('./academic/notes/level2/subs/weave_prep/topics/w
 let ieAppFlow = require('./academic/notes/level2/subs/ie/ie')
 let speAppFlow = require('./academic/notes/level2/subs/spe/spe')
 let ietexAppFlow = require('./academic/notes/level3/subs/ietex/ietex')
+let tpdAppFlow = require('./academic/notes/level3/subs/tpd/tpd')
 let sociologyAppFlow = require('./academic/notes/level4/subs/sociology/sociology')
 let beleAppFlow = require('./academic/notes/level4/subs/bele/bele')
 
@@ -3988,6 +3989,11 @@ let ietexFlow = (req, res) => {
     console.log(`🟠 App Platform : ${req.originalUrl} || IP: ${req.ip}`)
     return res.send(ietexAppFlow);
 };
+//tpd
+let tpdFlow = (req, res) => {
+    console.log(`🟠 App Platform : ${req.originalUrl} || IP: ${req.ip}`)
+    return res.send(tpdAppFlow);
+};
 //sociology
 let sociologyFlow = (req, res) => {
     console.log(`🟠 App Platform : ${req.originalUrl} || IP: ${req.ip}`)
@@ -6835,6 +6841,7 @@ module.exports = {
     ieFlow: ieFlow,
     speFlow: speFlow,
     ietexFlow: ietexFlow,
+    tpdFlow: tpdFlow,
     sociologyFlow: sociologyFlow,
     beleFlow: beleFlow,
 
