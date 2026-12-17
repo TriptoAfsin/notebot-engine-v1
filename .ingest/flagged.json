@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": 353,
+    "name": "Lamia",
+    "subject_name": "Ergonomic and safety Management (ESM)",
+    "topic_name": "All Lab Report",
+    "kind": "lab",
+    "public_url": "https://drive.google.com/file/d/1jg90J1cPypl12ULTvTOdxLCzQ5e7qT4_/view?usp=sharing",
+    "reason": "Department IPE (Industrial and Production Engineering) has zero footprint in v1 — no subject-map entry, no lab_levels dir, no keywords, not even the shared 'ie' course path. All level_3 lab subjects wired today are textile-engineering track (AM-II, WP-II, FM-II, YM-II, AP-II, LSS, FSD, etc). This is an IPE-specific core course, not a shared course like the existing 'Industrial Engineering' (ie) flow. Creating a brand-new department's lab structure (and guessing its level/term mapping) from one submitter's row is too high-risk to auto-place; needs a human decision on whether/how NoteBot should serve IPE at all."
+  },
+  {
+    "id": 354,
+    "name": "Lamia",
+    "subject_name": "Material Handling and Maintenance management",
+    "topic_name": "All lab report",
+    "kind": "lab",
+    "public_url": "https://drive.google.com/file/d/1jtLkXL0qBgobzlFvRQzvUQDFMoPgcsOe/view?usp=sharing",
+    "reason": "Same as #353: department IPE (Industrial and Production Engineering) is entirely unrepresented in v1 (no subject-map entry, no lab_levels dir, no keywords). This is an IPE-specific core course with no existing precedent. Flagging alongside #353 rather than guessing a new department's structure."
+  }
+]
