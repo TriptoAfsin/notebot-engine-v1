@@ -63,6 +63,13 @@ let ym1Flow = [
     ]),
     grroupedButtonBlockGen(`📌 Intro to YM -`, [
         webBtnBlockGen("Lily(TFD-51,26)", "https://drive.google.com/file/d/1aDu9fk1ggZ-9M5yoTLJNBnyQcumiD5ci/view?usp=sharing"),
+        webBtnBlockGen("Turag(FE-51,26)", "https://drive.google.com/file/d/1g95KxtMi4TG2KQgXkVkr7bHwNsu8lr_O/view?usp=sharing"),
+    ]),
+    grroupedButtonBlockGen(`📌 Full Hand Notes -`, [
+        webBtnBlockGen("Turag(PtB,FE-51,26)", "https://drive.google.com/file/d/1zFNN-Tl5zlmsVvKp5m3ut1N9HXTxEUem/view?usp=sharing"),
+    ]),
+    grroupedButtonBlockGen(`📌 Lab Viva Prep -`, [
+        webBtnBlockGen("Turag(FE-51,26)", "https://drive.google.com/file/d/1Z5AB-pCjX_0DfeXEMQVWFq4a1MlfucjV/view?usp=sharing"),
     ]),
     grroupedButtonBlockGen(`📌 Mixing & Blend -`, [
         webBtnBlockGen("Lily(TFD-51,26)", "https://drive.google.com/file/d/1IDS_R2UYF0r6_KZ5Jaho-hLWpcOAkfPX/view?usp=sharing"),

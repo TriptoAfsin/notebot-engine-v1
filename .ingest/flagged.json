@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": 353,
+    "name": "Lamia",
+    "subject_name": "Ergonomic and safety Management (ESM)",
+    "topic_name": "All Lab Report",
+    "kind": "lab",
+    "public_url": "https://drive.google.com/file/d/1jg90J1cPypl12ULTvTOdxLCzQ5e7qT4_/view?usp=sharing",
+    "reason": "Submitter says level 3 (IPE dept), but a lab subject named exactly 'ESM' already exists at level 4 (src/controllers/appController/academic/labReport/level4/subs/esm, route app/labs/4/esm, single aggregate Drive-folder link, no chatbot payload routing). MAPPING.md's lab rule says to trust the submitter's level unless the same subject already exists at another level, in which case place it there instead and flag it. Can't confirm from code whether IPE's level-3 ESM is the same course as the level-4 one, or whether Lamia's individual file is already inside the level-4 folder link. Needs a human to confirm level/identity before this is placed, to avoid creating a duplicate ESM subject at level 3."
+  },
+  {
+    "id": 354,
+    "name": "Lamia",
+    "subject_name": "Material Handling and Maintenance management",
+    "topic_name": "All lab report",
+    "kind": "lab",
+    "public_url": "https://drive.google.com/file/d/1jtLkXL0qBgobzlFvRQzvUQDFMoPgcsOe/view?usp=sharing",
+    "reason": "Same issue as #353: submitter says level 3 (IPE dept), but 'MHMM' already exists as a lab subject at level 4 (src/controllers/appController/academic/labReport/level4/subs/mhmm, route app/labs/4/mhmm, single aggregate Drive-folder link, no chatbot payload routing). Needs a human to confirm whether IPE's level-3 course is the same MHMM before placing it, to avoid a duplicate subject at level 3."
+  }
+]

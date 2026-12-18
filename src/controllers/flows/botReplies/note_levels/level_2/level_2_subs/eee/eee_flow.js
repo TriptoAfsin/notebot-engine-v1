@@ -13,6 +13,7 @@ let eeeFlow = [
         [
             webBtnBlockGen("Shurja, WPE-50,2025", "https://drive.google.com/file/d/1Tquv-GisspL2q0CpAPltKZ8grr-t-8CX/view?usp=sharing"),
             webBtnBlockGen("Nirzon(WPE-51,2026)", "https://drive.google.com/file/d/1Cq1uPLrym9HaPVsMDv2vT6lbWNlf8aCI/view?usp=sharing"),
+            webBtnBlockGen("Turag(PtA,FE-51,26)", "https://drive.google.com/file/d/1hkZJ9YbiDgVtAhPODE8naK7ujeyAtr30/view?usp=sharing"),
         ]
     ),
     grroupedButtonBlockGen(

@@ -20,6 +20,7 @@ let pse_flow = [
         "📌 Full Hand Notes - ",
         [
             webBtnBlockGen("Misbah(2025)", "https://drive.google.com/drive/folders/1e_M8t_Y3JMQNYb5_7se8ezS1D7fbnfBx?usp=sharing"),
+            webBtnBlockGen("Turag(FE-51,26)", "https://drive.google.com/file/d/1Bu_g-vXPpjJ1X_YP-wnvjugBw43Any8v/view?usp=sharing"),
         ]
     ),
     grroupedButtonBlockGen(

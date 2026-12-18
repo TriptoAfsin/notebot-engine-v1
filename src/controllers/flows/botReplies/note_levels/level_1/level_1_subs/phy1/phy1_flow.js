@@ -34,6 +34,11 @@ let phy1_flow = [
             webBtnBlockGen("Phy for Eng.", "https://drive.google.com/drive/folders/1UzVAc4GvGySwpX8tboMhXiRAulTYW2c1?usp=sharing"),
         ]
     ),
+    grroupedButtonBlockGen(`📌 Full Notes -`,
+        [
+            webBtnBlockGen("Turag(FE-51,26)", "https://drive.google.com/file/d/1GJ-dQLKpwwmL4UBhExj-ezIedu2ZYilK/view?usp=sharing"),
+        ]
+    ),
     grroupedButtonBlockGen(`🔰 Select Topic for PHY-I - `,
         [
             payloadBtnGen("Books", "phy1_books_flow"),
