@@ -502,6 +502,8 @@ const ace_words = require("./keywords/academic_words/subjects/aceWords");
 const pd_words = require("./keywords/academic_words/subjects/pdWords");
 //academic -> tpd
 const tpd_words = require("./keywords/academic_words/subjects/tpdWords");
+//academic -> ietex2
+const ietex2_words = require("./keywords/academic_words/subjects/ietex2Words");
 //academic -> mic
 const mic_words = require("./keywords/academic_words/subjects/micWords");
 //academic -> fsd
@@ -1110,6 +1112,8 @@ const spe_flow = require("./flows/botReplies/note_levels/level_2/level_2_subs/sp
 const ietex_flow = require("./flows/botReplies/note_levels/level_3/level_3_subs/ietex/ietex_flow");
 //tpd
 const tpd_flow = require("./flows/botReplies/note_levels/level_3/level_3_subs/tpd/tpd_flow");
+//ietex2
+const ietex2_flow = require("./flows/botReplies/note_levels/level_3/level_3_subs/ietex2/ietex2_flow");
 //sociology
 const sociology_flow = require("./flows/botReplies/note_levels/level_4/level_4_subs/sociology/sociology_flow");
 //bele
@@ -1937,6 +1941,7 @@ let  handleMessage = async (sender_psid, received_message) =>  {
   const mp = mp_words;
   const pd = pd_words;
   const tpd = tpd_words;
+  const ietex2 = ietex2_words;
   const ace = ace_words;
   const acm = acm_words;
   const mic = mic_words;
@@ -2893,6 +2898,10 @@ let  handleMessage = async (sender_psid, received_message) =>  {
   //academic -> tpd
   else if (wordIs(tpd, received_message)) {
     magicFunc(sender_psid, tpd_flow);
+  }
+  //academic -> ietex2
+  else if (wordIs(ietex2, received_message)) {
+    magicFunc(sender_psid, ietex2_flow);
   }
 
   //academic -> ace
@@ -4557,6 +4566,10 @@ let handlePostback = async (sender_psid, received_postback) => {
   //tpd
   else if (payload === "tpd_flow") {
     magicFunc(sender_psid, tpd_flow);
+  }
+  //ietex2
+  else if (payload === "ietex2_flow") {
+    magicFunc(sender_psid, ietex2_flow);
   }
   //sociology
   else if (payload === "sociology_flow") {

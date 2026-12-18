@@ -33,6 +33,7 @@ let ntf_flow = [
     grroupedButtonBlockGen(`📌 Full Notes -`,
         [
             webBtnBlockGen("Fahim(PtB,26)", "https://drive.google.com/file/d/1GfpFTNfCwMrIyCUgbmr-3AISrE44-5Mb/view?usp=sharing"),
+            webBtnBlockGen("Turag(FE-51,26)", "https://drive.google.com/file/d/1fXJRwgDT72DjPMO9EcTCTJStPmiitMWY/view?usp=sharing"),
         ]
     ),
 

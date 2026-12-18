@@ -15,6 +15,12 @@ let sss1Flow = [
         ]
     ),
     grroupedButtonBlockGen(
+        `📌 Draw Frame -`,
+        [
+            webBtnBlockGen("Zabirul(YE-51,26)", "https://drive.google.com/file/d/1YQWStswZQz0oWcXtyfOEivb2o9fs_38n/view?usp=sharing"),
+        ]
+    ),
+    grroupedButtonBlockGen(
         `🔰 Select Topic for SSS-I - `,
         [
             payloadBtnGen("Books", "sss1_books_flow"),
