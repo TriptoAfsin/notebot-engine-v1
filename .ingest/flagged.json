@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": 353,
+    "name": "Lamia",
+    "subject_name": "Ergonomic and safety Management (ESM)",
+    "topic_name": "All Lab Report",
+    "kind": "lab",
+    "public_url": "https://drive.google.com/file/d/1jg90J1cPypl12ULTvTOdxLCzQ5e7qT4_/view?usp=sharing",
+    "reason": "Submitted as level 3 (IPE dept), but 'ESM' has no level_3_lab_subs dir and no subject-map.json labs entry; it only appears as a single webBtnBlockGen Drive-FOLDER link inside level_4_lab_flow.js's flat 'Select Subject Your Lab Report' menu (no per-subject subdir/LabFlow.js). Unclear whether this is the same course already served by that level-4 folder link (for a different dept/curriculum) or a genuinely separate level-3 IPE course needing its own new lab subdir - creating one risks a duplicate/confusing second 'ESM' entry. Needs a human decision on level + whether to fold into the existing folder link instead."
+  },
+  {
+    "id": 354,
+    "name": "Lamia",
+    "subject_name": "Material Handling and Maintenance management",
+    "topic_name": "All lab report",
+    "kind": "lab",
+    "public_url": "https://drive.google.com/file/d/1jtLkXL0qBgobzlFvRQzvUQDFMoPgcsOe/view?usp=sharing",
+    "reason": "Same ambiguity as id 353: submitted as level 3 (IPE dept) lab report for 'Material Handling and Maintenance management' (likely MHMM), but MHMM only exists as a single Drive-folder webBtnBlockGen inside level_4_lab_flow.js's flat menu, with no level_3 (or any) lab_subs dir and no subject-map.json labs entry. Flagging rather than creating a possibly-duplicate new level-3 MHMM lab subject."
+  },
+  {
+    "id": 386,
+    "name": "Md.Touhidul Islam Ayon",
+    "subject_name": "Fluid Mechanics",
+    "topic_name": "Part A+B(All Derrivation)",
+    "kind": "note",
+    "public_url": "https://drive.google.com/file/d/11Odykdjy4O0KrVWk6WVg1kcDXFx-wfeT/view?usp=sharing",
+    "reason": "Submitted as level 3 (DCE dept) subject 'Fluid Mechanics', which has no level_3 dir anywhere in the tree. A similarly-named course exists as 'fme' (level 2, topics include fmeFluidMech) but that reads as a different, broader 'Fundamentals of ME' subject for a different department context, and MAPPING.md's explicit new-subject whitelist (ap2, SPE, Industrial Engineering, IESE) does not include Fluid Mechanics. Flagging for a human to confirm whether this is really a new level-3 DCE subject or belongs under fme/another existing subject before wiring anything new."
+  }
+]

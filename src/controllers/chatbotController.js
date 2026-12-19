@@ -1110,6 +1110,8 @@ const spe_flow = require("./flows/botReplies/note_levels/level_2/level_2_subs/sp
 const ietex_flow = require("./flows/botReplies/note_levels/level_3/level_3_subs/ietex/ietex_flow");
 //tpd
 const tpd_flow = require("./flows/botReplies/note_levels/level_3/level_3_subs/tpd/tpd_flow");
+//spe (level 3, TEM dept - distinct subject from the level-2 spe above)
+const spe_l3_flow = require("./flows/botReplies/note_levels/level_3/level_3_subs/spe/spe_flow");
 //sociology
 const sociology_flow = require("./flows/botReplies/note_levels/level_4/level_4_subs/sociology/sociology_flow");
 //bele
@@ -4557,6 +4559,10 @@ let handlePostback = async (sender_psid, received_postback) => {
   //tpd
   else if (payload === "tpd_flow") {
     magicFunc(sender_psid, tpd_flow);
+  }
+  //spe (level 3)
+  else if (payload === "spe_l3_flow") {
+    magicFunc(sender_psid, spe_l3_flow);
   }
   //sociology
   else if (payload === "sociology_flow") {
