@@ -7,6 +7,9 @@ let tpdFlow = [
   grroupedButtonBlockGen("📌 Full Hand Notes -", [
     webBtnBlockGen("Tahin(A,TEM-49,26)", "https://drive.google.com/file/d/1COuCHwAWcULCgKmvbSyEeKhlzkTs8jvj/view?usp=sharing"),
   ]),
+  grroupedButtonBlockGen("📌 Course Outline -", [
+    webBtnBlockGen("Tahin(TEM-49,26)", "https://drive.google.com/file/d/1dnxhmN6ifPnwhyXJ9w9Szc4I0IyeOYZQ/view?usp=sharing"),
+  ]),
 ];
 
 module.exports = tpdFlow;

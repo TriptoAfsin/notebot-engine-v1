@@ -135,6 +135,7 @@ let level_3_note = [
   grroupedButtonBlockGen(`🔰 Select Subject for level 3 -`, [
     payloadBtnGen("IE Textiles-I", "ietex_flow"),
     payloadBtnGen("TPD", "tpd_flow"),
+    payloadBtnGen("SPE", "spe_l3_flow"),
   ]),
 ];
 
