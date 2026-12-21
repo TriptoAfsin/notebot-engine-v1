@@ -1287,6 +1287,26 @@
           "natural fiber science"
         ]
       }
+    },
+    "4": {
+      "esm": {
+        "dir": "src/controllers/flows/botReplies/lab_levels/level_4/level_4_lab_subs/esm",
+        "flow": "esmLabFlow.js",
+        "topics": [],
+        "aliases": [
+          "esm",
+          "ergonomic and safety management"
+        ]
+      },
+      "mhmm": {
+        "dir": "src/controllers/flows/botReplies/lab_levels/level_4/level_4_lab_subs/mhmm",
+        "flow": "mhmmLabFlow.js",
+        "topics": [],
+        "aliases": [
+          "mhmm",
+          "material handling and maintenance management"
+        ]
+      }
     }
   }
 }
