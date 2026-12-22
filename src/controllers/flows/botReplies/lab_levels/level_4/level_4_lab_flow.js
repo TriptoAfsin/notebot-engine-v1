@@ -8,8 +8,8 @@ let level_4_lab = [
     grroupedButtonBlockGen(
         "🔰 Select Subject Your Lab Report -",
         [
-            webBtnBlockGen("MHMM", "https://drive.google.com/drive/folders/1_q_HFcY657iBKyJSZjN40uIcpQj0dYC5?usp=sharing"),
-            webBtnBlockGen("ESM", "https://drive.google.com/drive/folders/1laSh0xtiO7hQqric84GgyqQrLo1Xqph2?usp=sharing"),
+            payloadBtnGen("MHMM", "mhmm_lab_flow"),
+            payloadBtnGen("ESM", "esm_lab_flow"),
             webBtnBlockGen("SFP", "https://drive.google.com/drive/folders/1Z8NYR44SZpUxmOou-p9AfbEYvIA09TSO?usp=sharing"),
         ]
     ),

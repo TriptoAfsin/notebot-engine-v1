@@ -1,19 +1,9 @@
-let grroupedButtonBlockGen = require("simple-messenger-blocks/groupedBtnBlockGen");
-let webBtnBlockGen = require("simple-messenger-blocks/webBtnGen");
-
-let flow = [
-    grroupedButtonBlockGen(
-        "🔰 MHMM Lab Report -",
-        [
-            webBtnBlockGen("Drive Folder", "https://drive.google.com/drive/folders/1_q_HFcY657iBKyJSZjN40uIcpQj0dYC5?usp=sharing"),
-        ]
-    )
-]
+let mhmmLabFlow = require('../../../../../../flows/botReplies/lab_levels/level_4/level_4_lab_subs/mhmm/mhmmLabFlow')
 let SubTopicTrans = require('../../../../../translaters/SubTopicTrans')
 
 
 let routePrefix = "app/labs/4/mhmm"
 
-let mhmmLabApp = SubTopicTrans(routePrefix, flow)
+let mhmmLabApp = SubTopicTrans(routePrefix, mhmmLabFlow)
 
 module.exports = mhmmLabApp

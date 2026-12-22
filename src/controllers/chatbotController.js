@@ -1441,6 +1441,12 @@ const labFlow_level2 = require("./flows/botReplies/lab_levels/level_2/level_2_la
 const labFlow_level3 = require("./flows/botReplies/lab_levels/level_3/level_3_lab_flow");
 const labFlow_level4 = require("./flows/botReplies/lab_levels/level_4/level_4_lab_flow");
 
+//lab-> esm (level 4)
+const labFlow_esm = require("./flows/botReplies/lab_levels/level_4/level_4_lab_subs/esm/esmLabFlow");
+
+//lab-> mhmm (level 4)
+const labFlow_mhmm = require("./flows/botReplies/lab_levels/level_4/level_4_lab_subs/mhmm/mhmmLabFlow");
+
 //lab->che1
 const labFlow_che1 = require("./flows/botReplies/lab_levels/level_1/level_1_lab_subs/che_1/che1LabFlow");
 const labFlow_che1_procedure = require("./flows/botReplies/lab_levels/level_1/level_1_lab_subs/che_1/che1_lab_topics/che1labProcedure");
@@ -5147,6 +5153,16 @@ let handlePostback = async (sender_psid, received_postback) => {
   }
   else if (payload === "level_4_lab") {
     magicFunc(sender_psid, labFlow_level4);
+  }
+
+  //lab -> esm (level 4)
+  else if (payload === "esm_lab_flow") {
+    magicFunc(sender_psid, labFlow_esm);
+  }
+
+  //lab -> mhmm (level 4)
+  else if (payload === "mhmm_lab_flow") {
+    magicFunc(sender_psid, labFlow_mhmm);
   }
 
   //lab -> che1
