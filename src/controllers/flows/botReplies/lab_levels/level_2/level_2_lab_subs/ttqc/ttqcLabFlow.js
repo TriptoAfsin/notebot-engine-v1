@@ -25,6 +25,11 @@ let ttqc_lab_flow = [
             webBtnBlockGen("Emon(2024)", "https://drive.google.com/file/d/1dscbzx1Za6jTESlsXYWYzxDJ5wFu5DgF/view?usp=sharing"),
         ]
     ),
+    grroupedButtonBlockGen("⚡ All Report - ",
+        [
+            webBtnBlockGen("Tahin(TEM-49,2025)", "https://drive.google.com/drive/folders/1B8ejQq3vhnFqd2EWjHBPXGDVnltwcMbO?usp=sharing"),
+        ]
+    ),
     grroupedButtonBlockGen("🔰 Select Experiment for TTQC - ",
         [
             payloadBtnGen("1(Atmospheric Cond.)", "ttqc_lab_atmosphere_flow"),
