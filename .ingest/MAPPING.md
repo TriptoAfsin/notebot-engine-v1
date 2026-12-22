@@ -29,7 +29,7 @@ Messenger hard limits (enforced silently in the generators — respect them):
 
 3. **New topic under an existing subject** — subject dir exists, topic is a real new chapter worth its own page and several notes will accrue → topic file + full Level-2 wiring (WIRING.md). For a single link, use option 2 (a `📌 <Topic> -` group in the subject flow) instead.
 
-4. **New subject (dir does NOT exist)** — e.g. AP-II (`ap2`), SPE, INDUSTRIAL ENGINEERING, IESE. Create it with full Level-3 wiring (WIRING.md): chatbot flow + level registration + `handlePostback` + keywords, AND web app wrapper + `appController.js` require/handler/export + `web.js` route + `levelLSubs.js`. Put the note as a web-link group inside the NEW `<subject>_flow.js`. **Flag loudly ("⚠️ NEW SUBJECT").** Do NOT dump it into `level_N_flow.js`.
+4. **New subject (dir does NOT exist)** — e.g. AP-II (`ap2`), INDUSTRIAL ENGINEERING, IESE. Create it with full Level-3 wiring (WIRING.md): chatbot flow + level registration + `handlePostback` + keywords, AND web app wrapper + `appController.js` require/handler/export + `web.js` route + `levelLSubs.js`. Put the note as a web-link group inside the NEW `<subject>_flow.js`. **Flag loudly ("⚠️ NEW SUBJECT").** Do NOT dump it into `level_N_flow.js`.
 
 5. **Lab report (`kind=lab`)** — never goes in note flows. Place under `lab_levels/level_L/` (see LAB section below).
 
@@ -66,7 +66,18 @@ n8n already derives `kind` from it; when `content_type` is set, trust it over gu
 
 - **`cp` (Computer Programming)** only has per-chapter files (arrays/loops/conditions/functions/strings) — a whole-course "Full Note" has no topic file → **option 2**: `📌 Full Notes -` group inside `cp_flow.js`.
 
-- **Non-existent-dir real subjects**: **AP-II (`ap2`)**, **SPE**, **INDUSTRIAL ENGINEERING** (level 2), **IESE / Environment** (`iee` exists but its topic files use a legacy `{text:...}` format — do NOT append `textBlockGen` there) → **option 4: create a new subject** (full wiring, flag loudly). Put the note inside the new `<subject>_flow.js`. Never dump into `level_N_flow.js`.
+- **Non-existent-dir real subjects**: **AP-II (`ap2`)**, **INDUSTRIAL ENGINEERING** (level 2), **IESE / Environment** (`iee` exists but its topic files use a legacy `{text:...}` format — do NOT append `textBlockGen` there) → **option 4: create a new subject** (full wiring, flag loudly). Put the note inside the new `<subject>_flow.js`. Never dump into `level_N_flow.js`.
+
+- **Same course, different level by department → use the ONE existing subject, do not create a second one.** BUTEX departments take some shared courses in different years. Decided cases (do not flag these again):
+  - **Fluid Mechanics** (DCE, submitted L3) → `fme` (L2) topic `fmeFluidMech`. (#386)
+  - **SPE** (WPE takes it at L2; AE and TEM at L3) → the L2 `spe` subject only. `level_3_flow.js` and `level3Subs.js` already list it via `payloadBtnGen("SPE","spe_flow")` / route `app/notes/2/spe`. Never create `level_3_subs/spe`. In applied.json use level `2`, topicName `speFullNotes`. (#348, #388, #392)
+  - **ESM / MHMM labs** (IPE, submitted L3) → L4 lab subjects `level_4_lab_subs/esm` and `/mhmm`. (#353, #354)
+  - When a new case looks like this and no rule above covers it, flag it with the department + level mismatch spelled out.
+- **TPD ≠ PD.** `tpd` (Textile Product Development, TEM dept, L3) and `pd` (Product Design) are different courses. Anything naming "Textile Product Development", "TPD" or TEM 313 goes to `tpd` (applied.json topicName `tpdfullnotes`). (#350, #352)
+- **IE Textiles-I vs II** — `ietex` is I, `ietex2` is II (IPE dept, L3). IPE is a supported department; do not flag IPE submissions just for being IPE.
+- **Several subject-level links from one submitter in one subject** — v2 puts every subject-weblink into one `<subject>FullNotes` topic titled only by `title`, so seven `Lamia(IPE-49,26)` rows become indistinguishable. Give each its own `topicName`/`topicDisplay` (e.g. `ietex2GembaWalk` / `Gemba Walk`), or make `title` say what the file is.
+- **Existing topic file wins over a new group.** Before adding a `📌 <Topic> -` group to `<subject>_flow.js`, check `subject-map.json` topics: a matching topic file (e.g. `sss1DrawFrame`, `ym1Intro`) means append there (match the file's format — legacy files use `{ "text": ... }` objects, not `textBlockGen`).
+- **Lab viva / lab explanation notes** (e.g. subject "YM Lab I") → the subject's lab flow as a `⚡ Lab Viva Note(<name>, <dept>-<batch>, <year>) - ` group, in BOTH the bot file and its `*App.js` twin when one exists (`ym1LabFlow.js` + `ym1LabFlowApp.js`). applied.json `new: "lab"`.
 
 - **Mathematics, ambiguous I vs II** — unlike Chemistry, a bare `subject_name` of "Mathematics"/"Math" with `level=1` does NOT disambiguate by level alone: both `math1` and `math2` are Level-1 subjects (Term-1 vs Term-2), and the row carries no term field. Topic wording like "Part A"/"Part B" does not help either — `math1_flow.js` and `math2_flow.js` **both** already use Part-A/Part-B groupings for full notes. Do not guess from department or submitter name. **Flag** unless the topic text names a course-specific chapter (e.g. "Laplace", "ODE", "Residue" → math2; "Conics", "Extrema", "Vector Space" → math1 — cross-check against each subject's topic list in `subject-map.json`). (Submission #251, TONMOY/WPE-52, "Math Part A full" — flagged.)
 

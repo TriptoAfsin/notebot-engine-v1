@@ -9,6 +9,7 @@ let lss_lab_flow = [
         "📌 All Lab Reports -",
         [
             webBtnBlockGen("2022", "https://drive.google.com/file/d/16ac7m-8zzx_e4eFRhpXc3G8mDmIsVEjZ/view?usp=sharing"),
+            webBtnBlockGen("Hashibul(YE-50,26)", "https://drive.google.com/file/d/1LaRhbJU6ljWc5aHhKm6Bi1FSC9Um1EPG/view?usp=sharing"),
         ]
     ),
     grroupedButtonBlockGen(
