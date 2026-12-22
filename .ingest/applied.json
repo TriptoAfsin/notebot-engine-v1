@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": 386,
+    "level": "2",
+    "subjectDir": "src/controllers/flows/botReplies/note_levels/level_2/level_2_subs/fme",
+    "subjectName": "FME",
+    "topicName": "",
+    "topicDisplay": "Full Hand Note(Ayon,DCE-49,2026)",
+    "title": "Full Hand Note(Ayon,DCE-49,2026) - Part A+B(All Derivation)",
+    "url": "https://drive.google.com/file/d/11Odykdjy4O0KrVWk6WVg1kcDXFx-wfeT/view?usp=sharing",
+    "new": null,
+    "note": "Submitted as subject='Fluid Mechanics', level=3, dept=DCE. No subject named 'Fluid Mechanics' exists anywhere in the tree; 'Fluid Mechanics' is one of FME's own topics, and the content (a single 'Part A+B (All Derivation)' file) matches the existing Full-Hand-Note-per-submitter pattern already used repeatedly in fme_flow.js. FME is registered at level 2 only (subject-map.json); DCE's own curriculum evidently places this course at level 3, same as the Lab-section precedent that a subject's registered level can differ by department. Placed under FME at its existing level 2 location rather than creating a duplicate level-3 FME. Flagging this placement decision for human review in the PR body."
+  },
+  {
+    "id": 393,
+    "level": "4",
+    "subjectDir": "src/controllers/flows/botReplies/note_levels/level_4/level_4_flow.js",
+    "subjectName": "Comprehensive Viva",
+    "topicName": "",
+    "topicDisplay": "Comprehensive Viva, Project Work/Thesis Resources",
+    "title": "Arindom(AE-47,26) - Comprehensive Viva note",
+    "url": "https://drive.google.com/file/d/1MigTGgJ24oyUUaHrFkKEavty28fliSAy/view?usp=sharing",
+    "new": null,
+    "note": "'Comprehensive Viva' has no dedicated subject dir; per CLAUDE.md it is one of the subjects that exist only as a web-link section inside its level's own level_N_flow.js. Added as a new button to the existing '🟣 Comprehensive Viva, Project Work/Thesis Resources -' group (now 2/3 buttons) rather than creating a dir."
+  }
+]

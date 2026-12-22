@@ -78,6 +78,11 @@ grroupedButtonBlockGen(`📌 Solves - `,
             webBtnBlockGen("Nahid(YE-50)", "https://drive.google.com/file/d/1bI26kETQlI4uM_m4a7my4NHG7hKoxrB7/view?usp=sharing"),
         ]
     ),
+    grroupedButtonBlockGen(`📌Full Hand Note(Ayon,DCE-49,2026)-`,
+        [
+            webBtnBlockGen("Part A+B", "https://drive.google.com/file/d/11Odykdjy4O0KrVWk6WVg1kcDXFx-wfeT/view?usp=sharing"),
+        ]
+    ),
     grroupedButtonBlockGen(`🔰 Select Topics for FME - `,
         [
             webBtnBlockGen("Data Sheet(Steam Ta)", "https://drive.google.com/file/d/1dcOpCnVPaebDJUXIvNqFPmzgzFi9MQaK/view"),
