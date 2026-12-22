@@ -37,6 +37,7 @@ let wp2_lab_flow = [
         "📌 All Reports -",
         [
             webBtnBlockGen("All Report(Tahin,26)", "https://drive.google.com/file/d/154NrXm2c8sgEFLu7zO5YxFjpd823_4M4/view?usp=sharing"),
+            webBtnBlockGen("Hashibul(YE-50,26)", "https://drive.google.com/file/d/13StO7iQqT-sDZBQ2zWcdr360dpobWyTE/view?usp=sharing"),
         ]
     ),
     grroupedButtonBlockGen(

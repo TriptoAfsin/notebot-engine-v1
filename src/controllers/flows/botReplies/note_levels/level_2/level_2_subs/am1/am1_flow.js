@@ -46,6 +46,7 @@ let am1Flow = [
         [
             webBtnBlockGen("⭐ Alim(2024)", "https://drive.google.com/file/d/1VE8IuqtaFMobOrn6hchCh_hCF8ak4R41/view?usp=sharing"),
             webBtnBlockGen("Lingkon(2024)", "https://drive.google.com/file/d/18MZUCDhL4IwGaV11I80N_nMrjSWbbKG1/view?usp=sharing"),
+            webBtnBlockGen("Turag(PtB,FE-51,26)", "https://drive.google.com/file/d/1e7m9ycJg0xm-HupGYP95zozUjxwryDSc/view?usp=sharing"),
         ]
     ),
     grroupedButtonBlockGen(

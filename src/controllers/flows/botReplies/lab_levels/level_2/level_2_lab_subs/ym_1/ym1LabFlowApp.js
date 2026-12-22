@@ -33,6 +33,11 @@ let ym1_lab_flow = [
             webBtnBlockGen("Download", "https://drive.google.com/file/d/1jxCxZI8N3t0BfdmDOOH9HCkoxDDU1WwE/view?usp=sharing"),
         ]
     ),
+    grroupedButtonBlockGen("⚡ Lab Viva Note(Turag, FE-51, 2026) - ",
+        [
+            webBtnBlockGen("Download", "https://drive.google.com/file/d/1Z5AB-pCjX_0DfeXEMQVWFq4a1MlfucjV/view?usp=sharing"),
+        ]
+    ),
 ]
 
 

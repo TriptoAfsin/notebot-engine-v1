@@ -47,6 +47,12 @@ let bce_flow = [
         ]
     ),
     grroupedButtonBlockGen(
+        "📌 Full Hand Notes -",
+        [
+            webBtnBlockGen("Turag(FE-51,26)", "https://drive.google.com/file/d/1rm6L_LbPO6wPagyFyY-IKM0TRxFjR9cD/view?usp=sharing"),
+        ]
+    ),
+    grroupedButtonBlockGen(
         "🔰 Select Topic For BCE -",
         [
             payloadBtnGen("Intro to Language", "intro_bce_flow"),

@@ -39,6 +39,11 @@ let ym1_lab_flow = [
             webBtnBlockGen("Download", "https://drive.google.com/file/d/1v1uSTsMlSK6DB1i0MFOteYpsrES1_UUO/view?usp=sharing"),
         ]
     ),
+    grroupedButtonBlockGen("⚡ Lab Viva Note(Turag, FE-51, 2026) - ",
+        [
+            webBtnBlockGen("Download", "https://drive.google.com/file/d/1Z5AB-pCjX_0DfeXEMQVWFq4a1MlfucjV/view?usp=sharing"),
+        ]
+    ),
     grroupedButtonBlockGen("🔰 Select Experiment for YM-I -  ",
         [
             payloadBtnGen("1. Layout", "ym1_lab_layout_flow"),
