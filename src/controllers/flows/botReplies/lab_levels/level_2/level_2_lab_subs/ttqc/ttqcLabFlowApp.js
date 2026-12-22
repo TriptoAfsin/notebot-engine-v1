@@ -8,6 +8,7 @@ let ttqc_lab_flow = [
     grroupedButtonBlockGen("⚡ Viva Note - ",
         [
             webBtnBlockGen("Estiak(2024)", "https://drive.google.com/file/d/17ZcZFs43BdWkG146np1HatXr87-FUO_A/view?usp=sharing"),
+            webBtnBlockGen("Ratul(2025)", "https://drive.google.com/file/d/1x5LSwGVAOj6FbAmyJcDgIr5ycrqNrO_e/view?usp=sharing"),
         ]
     ),
     grroupedButtonBlockGen("⚡ All Report - ",
@@ -19,7 +20,13 @@ let ttqc_lab_flow = [
     ),
     grroupedButtonBlockGen("⚡ All Report - ",
         [
-            webBtnBlockGen("Arindom(2023)", "https://drive.google.com/file/d/12cy4xEEjPXSGmRchEpSep-CVX4qGJOud/view?usp=sharing"),
+            webBtnBlockGen("Arindom(2023)", "https://drive.google.com/file/d/1CXePAAOhFR2xx8vPdGrNjN8NpBl3h31A/view?usp=sharing"),
+            webBtnBlockGen("Shanto(2023)", "https://drive.google.com/file/d/1YEQvI9dyiCL0JYzMS8T3rLWYShtmz8i9/view?usp=sharing"),
+            webBtnBlockGen("Emon(2024)", "https://drive.google.com/file/d/1dscbzx1Za6jTESlsXYWYzxDJ5wFu5DgF/view?usp=sharing"),
+        ]
+    ),
+    grroupedButtonBlockGen("⚡ All Report - ",
+        [
             webBtnBlockGen("Tahin(TEM-49,2025)", "https://drive.google.com/drive/folders/1B8ejQq3vhnFqd2EWjHBPXGDVnltwcMbO?usp=sharing"),
         ]
     ),
