@@ -74,7 +74,7 @@ const isChatter = (s) => {
  *
  * Submission 144 is filed as level 2 while its topic reads "Level 1, term 1 &2 QB". Guessing either
  * way would put a question bank in front of the wrong year, which is worse than leaving it pending —
- * so a conflict is reported for a human instead of resolved here.
+ * so a conflict is reported for a human instead of resolved here. Their answer goes in REVIEWED.
  */
 const claimedLevel = (...fields) => {
   for (const f of fields) {
@@ -82,6 +82,15 @@ const claimedLevel = (...fields) => {
     if (m) return m[1];
   }
   return null;
+};
+
+/**
+ * Level conflicts a person has settled: the row's level column is right and its text is wrong.
+ * `label` replaces the misleading text, which would otherwise become the title students read.
+ */
+const REVIEWED = {
+  // File is "2023 QB (TP, MARKETING, FEEE, WP1, AP1, FME, TTQC, YM1, FM1, MMTF, STATISTICS)": all level 2.
+  144: { level: "2", label: "Level 2 QB 2023 (All Subjects)" },
 };
 
 /** A short qualifier that separates two submissions for the same subject. */
@@ -169,8 +178,9 @@ const slugify = (s, max = 50) =>
     }
 
     // Refuse to guess when the row's own words contradict its level column.
+    const reviewed = REVIEWED[s.id]?.level === String(s.level).trim() ? REVIEWED[s.id] : null;
     const claims = claimedLevel(s.topic_name, s.subject_name);
-    if (claims && claims !== String(s.level).trim()) {
+    if (!reviewed && claims && claims !== String(s.level).trim()) {
       problems.push(
         `${s.id}: filed as level ${s.level} but its text says level ${claims} ` +
         `("${clean(s.topic_name).slice(0, 40)}") — left pending for a human`
@@ -182,7 +192,9 @@ const slugify = (s, max = 50) =>
     // A placeholder subject pushes the label onto topic_name, which is often a note to us rather
     // than a title. Fall back to something a student can read.
     let label;
-    if (isPlaceholderSubject(s.subject_name)) {
+    if (reviewed) {
+      label = reviewed.label;
+    } else if (isPlaceholderSubject(s.subject_name)) {
       label = isChatter(s.topic_name)
         ? `Question bank — level ${s.level}`
         : clean(s.topic_name) || `Question bank — level ${s.level}`;
