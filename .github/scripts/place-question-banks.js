@@ -27,6 +27,7 @@
 // Flags: --dry (report only, write nothing), --limit N
 const { Client } = require("pg");
 const qbDrive = require("./qb-drive-copy");
+const { isSolveOrAnalysis } = require("./lib/question-kind");
 
 const DRY = process.argv.includes("--dry");
 const LIMIT = (() => {
@@ -73,7 +74,7 @@ const isChatter = (s) => {
  *
  * Submission 144 is filed as level 2 while its topic reads "Level 1, term 1 &2 QB". Guessing either
  * way would put a question bank in front of the wrong year, which is worse than leaving it pending —
- * so a conflict is reported for a human instead of resolved here.
+ * so a conflict is reported for a human instead of resolved here. Their answer goes in REVIEWED.
  */
 const claimedLevel = (...fields) => {
   for (const f of fields) {
@@ -84,17 +85,13 @@ const claimedLevel = (...fields) => {
 };
 
 /**
- * A solved paper or a question analysis, which is a NOTE and not a question bank.
- *
- * "QB Solve" is a note kind in the CMS taxonomy, and v1 files one as a pin group inside the
- * subject's own flow - tc1_flow.js already carries "QB Solve (Akash, NTEC) - ". The shared
- * "QB Solves" Drive folder that v1 links from qb_flow is a bulk folder, not the classification;
- * reading it as one put five solves and a question analysis in front of students as question banks.
- * n8n's classifier now keeps them out of kind='question' (Parse & Route), and this refuses them too
- * so a hand-set kind cannot walk them back in.
+ * Level conflicts a person has settled: the row's level column is right and its text is wrong.
+ * `label` replaces the misleading text, which would otherwise become the title students read.
  */
-const isNotAQuestionBank = (...fields) =>
-  /\bsolv|\bsolution|\banalys/i.test(fields.map((f) => clean(f)).join(" "));
+const REVIEWED = {
+  // File is "2023 QB (TP, MARKETING, FEEE, WP1, AP1, FME, TTQC, YM1, FM1, MMTF, STATISTICS)": all level 2.
+  144: { level: "2", label: "Level 2 QB 2023 (All Subjects)" },
+};
 
 /** A short qualifier that separates two submissions for the same subject. */
 const qualifier = (topic) => {
@@ -116,7 +113,7 @@ const slugify = (s, max = 50) =>
   // Drive links, so rows tagged 'manual-qb' (Dropbox uploads) have a perfectly usable original_url
   // and would otherwise sit here forever.
   const { rows: subs } = await c.query(
-    `SELECT id, level, subject_name, topic_name, name, batch, department, submitted_at,
+    `SELECT id, level, subject_name, topic_name, content_type, name, batch, department, submitted_at,
             COALESCE(NULLIF(public_url,''), original_url) AS url
        FROM submissions
       WHERE kind = 'question' AND status = 'pending'
@@ -169,7 +166,9 @@ const slugify = (s, max = 50) =>
       continue;
     }
 
-    if (isNotAQuestionBank(s.subject_name, s.topic_name)) {
+    // A solved paper or question analysis is a NOTE (v1 files it as a pin group in the subject's own
+    // flow). prepare-queue admits these same rows (once their link has resolved), so none is stranded.
+    if (isSolveOrAnalysis(s)) {
       problems.push(
         `${s.id}: reads as a solve/analysis ("${clean(s.topic_name).slice(0, 40)}") - that is a note, ` +
         `not a question bank; left pending for the note pipeline`
@@ -179,8 +178,9 @@ const slugify = (s, max = 50) =>
     }
 
     // Refuse to guess when the row's own words contradict its level column.
+    const reviewed = REVIEWED[s.id]?.level === String(s.level).trim() ? REVIEWED[s.id] : null;
     const claims = claimedLevel(s.topic_name, s.subject_name);
-    if (claims && claims !== String(s.level).trim()) {
+    if (!reviewed && claims && claims !== String(s.level).trim()) {
       problems.push(
         `${s.id}: filed as level ${s.level} but its text says level ${claims} ` +
         `("${clean(s.topic_name).slice(0, 40)}") — left pending for a human`
@@ -192,7 +192,9 @@ const slugify = (s, max = 50) =>
     // A placeholder subject pushes the label onto topic_name, which is often a note to us rather
     // than a title. Fall back to something a student can read.
     let label;
-    if (isPlaceholderSubject(s.subject_name)) {
+    if (reviewed) {
+      label = reviewed.label;
+    } else if (isPlaceholderSubject(s.subject_name)) {
       label = isChatter(s.topic_name)
         ? `Question bank — level ${s.level}`
         : clean(s.topic_name) || `Question bank — level ${s.level}`;

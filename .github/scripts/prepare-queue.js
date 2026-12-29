@@ -6,6 +6,7 @@
 // Env: DATABASE_URL (Railway staging DB connection string). Run by .github/workflows/notebot-prepare-queue.yml
 const fs = require("fs");
 const { Client } = require("pg");
+const { isSolveOrAnalysis } = require("./lib/question-kind");
 
 (async () => {
   const c = new Client({
@@ -22,12 +23,18 @@ const { Client } = require("pg");
   // 2026-02-03, and not one question submission had ever left status='pending'. They are now placed
   // straight into v2's question_banks by .github/scripts/place-question-banks.js, which runs in the
   // same workflow as this script.
+  //
+  // Except solved papers and question analyses: those are notes, and that script refuses them, so
+  // they are admitted here (as kind='note') or nothing would ever place them.
   const r = await c.query(
     "SELECT id, submitted_at, name, batch, department, level, subject_name, topic_name, kind, content_type, public_url " +
-    "FROM submissions WHERE status='pending' AND resolve_status='ok' AND kind <> 'question' ORDER BY submitted_at"
+    "FROM submissions WHERE status='pending' AND resolve_status='ok' ORDER BY submitted_at"
   );
   await c.end();
+  const queue = r.rows
+    .filter((row) => row.kind !== "question" || isSolveOrAnalysis(row))
+    .map((row) => (row.kind === "question" ? { ...row, kind: "note" } : row));
   fs.mkdirSync(".ingest", { recursive: true });
-  fs.writeFileSync(".ingest/pending.json", JSON.stringify(r.rows, null, 2) + "\n");
-  console.log(`wrote .ingest/pending.json with ${r.rows.length} row(s)`);
+  fs.writeFileSync(".ingest/pending.json", JSON.stringify(queue, null, 2) + "\n");
+  console.log(`wrote .ingest/pending.json with ${queue.length} row(s)`);
 })().catch((e) => { console.error("prepare-queue failed:", e.message); process.exit(1); });

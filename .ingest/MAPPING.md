@@ -33,7 +33,7 @@ Messenger hard limits (enforced silently in the generators — respect them):
 
 5. **Lab report (`kind=lab`)** — never goes in note flows. Place under `lab_levels/level_L/` (see LAB section below).
 
-6. **Question bank (`kind=question`)** — excluded from ingest entirely (copied to the QB Drive folder by n8n; no code). These are pre-filtered out of the queue.
+6. **Question bank (`kind=question`)** — excluded from ingest entirely (copied to the QB Drive folder by n8n; no code). These are pre-filtered out of the queue. Solved papers and question analyses that were mis-filed as `kind=question` ARE queued, as `kind=note`: place them by the case rules below.
 
 **`content_type` — the submitter's own answer.** Since Oct 2026 the form asks "Content type" and each queue row carries it (`null` on rows submitted before that, so never require it):
 - `Notes / Sheets/ Slides/ Books` → a note; options 1–4 as usual.
