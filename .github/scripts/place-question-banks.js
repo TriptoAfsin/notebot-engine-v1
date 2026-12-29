@@ -27,6 +27,7 @@
 // Flags: --dry (report only, write nothing), --limit N
 const { Client } = require("pg");
 const qbDrive = require("./qb-drive-copy");
+const { isSolveOrAnalysis } = require("./lib/question-kind");
 
 const DRY = process.argv.includes("--dry");
 const LIMIT = (() => {
@@ -83,19 +84,6 @@ const claimedLevel = (...fields) => {
   return null;
 };
 
-/**
- * A solved paper or a question analysis, which is a NOTE and not a question bank.
- *
- * "QB Solve" is a note kind in the CMS taxonomy, and v1 files one as a pin group inside the
- * subject's own flow - tc1_flow.js already carries "QB Solve (Akash, NTEC) - ". The shared
- * "QB Solves" Drive folder that v1 links from qb_flow is a bulk folder, not the classification;
- * reading it as one put five solves and a question analysis in front of students as question banks.
- * n8n's classifier now keeps them out of kind='question' (Parse & Route), and this refuses them too
- * so a hand-set kind cannot walk them back in.
- */
-const isNotAQuestionBank = (...fields) =>
-  /\bsolv|\bsolution|\banalys/i.test(fields.map((f) => clean(f)).join(" "));
-
 /** A short qualifier that separates two submissions for the same subject. */
 const qualifier = (topic) => {
   const t = clean(topic).toLowerCase();
@@ -116,7 +104,7 @@ const slugify = (s, max = 50) =>
   // Drive links, so rows tagged 'manual-qb' (Dropbox uploads) have a perfectly usable original_url
   // and would otherwise sit here forever.
   const { rows: subs } = await c.query(
-    `SELECT id, level, subject_name, topic_name, name, batch, department, submitted_at,
+    `SELECT id, level, subject_name, topic_name, content_type, name, batch, department, submitted_at,
             COALESCE(NULLIF(public_url,''), original_url) AS url
        FROM submissions
       WHERE kind = 'question' AND status = 'pending'
@@ -169,7 +157,9 @@ const slugify = (s, max = 50) =>
       continue;
     }
 
-    if (isNotAQuestionBank(s.subject_name, s.topic_name)) {
+    // A solved paper or question analysis is a NOTE (v1 files it as a pin group in the subject's own
+    // flow). prepare-queue admits these same rows (once their link has resolved), so none is stranded.
+    if (isSolveOrAnalysis(s)) {
       problems.push(
         `${s.id}: reads as a solve/analysis ("${clean(s.topic_name).slice(0, 40)}") - that is a note, ` +
         `not a question bank; left pending for the note pipeline`
