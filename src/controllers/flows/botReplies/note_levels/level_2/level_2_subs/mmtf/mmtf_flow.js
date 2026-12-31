@@ -34,6 +34,10 @@ let mmtfFlow = [
             webBtnBlockGen("Dr.AUS(2025)","https://drive.google.com/file/d/186O4dEN6m88jsnO4Y_4PjE23aqiuWjEd/view?usp=sharing"),
         ]
     ),
+    grroupedButtonBlockGen(`📌 Full Notes -`, [
+        webBtnBlockGen("Debdas(FE,26)PartA", "https://drive.google.com/file/d/18r82NVQU3uudUU-_AwQRGqhZJQjOi91m/view?usp=sharing"),
+        webBtnBlockGen("Debdas(FE,26)PartB", "https://drive.google.com/file/d/1icbp1m4GIUs0mMM-gJu7R7fyrhFelaB2/view?usp=sharing"),
+    ]),
     grroupedButtonBlockGen(`Sheets - `,
         [
             webBtnBlockGen("Arafat Sir", "https://drive.google.com/drive/folders/16z7I0LSz8w7yb5Sr2wdd68wm2wKw_XP_?usp=sharing"),
