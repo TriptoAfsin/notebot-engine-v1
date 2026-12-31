@@ -8,6 +8,10 @@ let ieFlow = [
     webBtnBlockGen("Prottush-PartB", "https://drive.google.com/file/d/1KIxzlA0er2h3Bqd8SwPYn5FjqnCdlrNM/view?usp=sharing"),
     webBtnBlockGen("Ali Sir-PartA", "https://drive.google.com/file/d/1iA3kwwkuj9Fwanik_uKaeX1rGitfJ3zD/view?usp=sharing"),
   ]),
+  grroupedButtonBlockGen("📌 Full Notes -", [
+    webBtnBlockGen("Debdas(FE,26)PartA", "https://drive.google.com/file/d/19-0629Kv_KXCEqZcM4JrqYCjA9yMtw1G/view?usp=sharing"),
+    webBtnBlockGen("Debdas(FE,26)PartB", "https://drive.google.com/file/d/1eVjNsBVwB0hvuhgLFMygEoaFfDexTpXA/view?usp=sharing"),
+  ]),
 ];
 
 module.exports = ieFlow;
